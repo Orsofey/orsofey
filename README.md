@@ -79,6 +79,9 @@
 ## 🎬 Latest Shorts · Новые Shorts
 
 <!-- BEGIN YOUTUBE-CARDS -->
+[![Как узнать, прошёл ли твой аккаунт Claude верификацию?](https://ytcards.demolab.com/?id=BGEsgrkPeLo&title=%D0%9A%D0%B0%D0%BA+%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%2C+%D0%BF%D1%80%D0%BE%D1%88%D1%91%D0%BB+%D0%BB%D0%B8+%D1%82%D0%B2%D0%BE%D0%B9+%D0%B0%D0%BA%D0%BA%D0%B0%D1%83%D0%BD%D1%82+Claude+%D0%B2%D0%B5%D1%80%D0%B8%D1%84%D0%B8%D0%BA%D0%B0%D1%86%D0%B8%D1%8E%3F&lang=en&timestamp=1794657943&background_color=%231a1b27&title_color=%23c0caf5&stats_color=%237aa2f7&max_title_lines=2&width=320&border_radius=5 "Как узнать, прошёл ли твой аккаунт Claude верификацию?")](https://www.youtube.com/shorts/BGEsgrkPeLo)
+[![Claude Code слил пароли на GitHub: проверь за минуту](https://ytcards.demolab.com/?id=No5IWnBFT5M&title=Claude+Code+%D1%81%D0%BB%D0%B8%D0%BB+%D0%BF%D0%B0%D1%80%D0%BE%D0%BB%D0%B8+%D0%BD%D0%B0+GitHub%3A+%D0%BF%D1%80%D0%BE%D0%B2%D0%B5%D1%80%D1%8C+%D0%B7%D0%B0+%D0%BC%D0%B8%D0%BD%D1%83%D1%82%D1%83&lang=en&timestamp=1794578427&background_color=%231a1b27&title_color=%23c0caf5&stats_color=%237aa2f7&max_title_lines=2&width=320&border_radius=5 "Claude Code слил пароли на GitHub: проверь за минуту")](https://www.youtube.com/shorts/No5IWnBFT5M)
+[![Вы Используете Claude на 10%, а можешь больше!](https://ytcards.demolab.com/?id=d42GFjn39O8&title=%D0%92%D1%8B+%D0%98%D1%81%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D1%83%D0%B5%D1%82%D0%B5+Claude+%D0%BD%D0%B0+10%25%2C+%D0%B0+%D0%BC%D0%BE%D0%B6%D0%B5%D1%88%D1%8C+%D0%B1%D0%BE%D0%BB%D1%8C%D1%88%D0%B5%21&lang=en&timestamp=1794578414&background_color=%231a1b27&title_color=%23c0caf5&stats_color=%237aa2f7&max_title_lines=2&width=320&border_radius=5 "Вы Используете Claude на 10%, а можешь больше!")](https://www.youtube.com/watch?v=d42GFjn39O8)
 <!-- END YOUTUBE-CARDS -->
 
 <p align="center">
