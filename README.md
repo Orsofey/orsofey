@@ -78,8 +78,8 @@
 
 ## 🎬 Latest Shorts · Новые Shorts
 
-<!-- BEGIN YOUTUBE-SHORTS -->
-<!-- END YOUTUBE-SHORTS -->
+<!-- BEGIN YOUTUBE-CARDS -->
+<!-- END YOUTUBE-CARDS -->
 
 <p align="center">
   <a href="https://www.youtube.com/@orsofey?sub_confirmation=1"><img src="https://img.shields.io/badge/%D0%9F%D0%BE%D0%B4%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C%D1%81%D1%8F-YouTube-f7768e?style=for-the-badge&logo=youtube&logoColor=white&labelColor=1a1b27" alt="Subscribe"/></a>
