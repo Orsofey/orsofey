@@ -34,6 +34,6 @@ jobs:
           background_color: "#1a1b27"
           title_color: "#c0caf5"
           stats_color: "#7aa2f7"
-          show_duration: true
+          show_duration: false
           max_title_lines: 2
           commit_message: "chore: update latest YouTube Shorts"
