@@ -1,12 +1,23 @@
-name: YouTube cards
+name: YouTube Shorts
 
 on:
   schedule:
-    - cron: "41 */6 * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/youtube.yml
+      - .github/scripts/update_shorts.py
+      - .github/scripts/test_update_shorts.py
+      - .github/scripts/requirements.txt
 
 permissions:
   contents: write
+
+concurrency:
+  group: youtube-shorts
+  cancel-in-progress: false
 
 jobs:
   update:
@@ -15,25 +26,30 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Resolve channel ID
-        id: yt
-        run: |
-          html=$(curl -sL -A "Mozilla/5.0" -H "Accept-Language: en" "https://www.youtube.com/@orsofey")
-          id=$(echo "$html" | grep -oE '"externalId":"UC[A-Za-z0-9_-]{22}"' | head -1 | grep -oE 'UC[A-Za-z0-9_-]{22}')
-          [ -z "$id" ] && id=$(echo "$html" | grep -oE 'channel_id=UC[A-Za-z0-9_-]{22}' | head -1 | cut -d= -f2)
-          [ -z "$id" ] && { echo "Channel ID not found"; exit 1; }
-          echo "id=$id" >> "$GITHUB_OUTPUT"
-
-      - uses: DenverCoder1/github-readme-youtube-cards@main
+      - uses: actions/setup-python@v5
         with:
-          channel_id: ${{ steps.yt.outputs.id }}
-          max_videos: 3
-          playlist_id: ""
-          filter: "/shorts/"
-          card_width: 320
-          background_color: "#1a1b27"
-          title_color: "#c0caf5"
-          stats_color: "#7aa2f7"
-          show_duration: false
-          max_title_lines: 2
-          commit_message: "chore: update latest YouTube Shorts"
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: .github/scripts/requirements.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r .github/scripts/requirements.txt
+
+      - name: Test Shorts selection
+        run: python -m unittest discover -s .github/scripts -p 'test_*.py'
+
+      - name: Update the latest three Shorts
+        run: python .github/scripts/update_shorts.py
+
+      - name: Commit updated cards
+        run: |
+          if git diff --quiet -- README.md; then
+            echo "Shorts are already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          git commit -m "chore: update latest YouTube Shorts"
+          git pull --rebase origin main
+          git push origin HEAD:main
