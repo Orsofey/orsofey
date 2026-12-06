@@ -1,0 +1,215 @@
+"""Generate the profile streak from authored commits, opened PRs and submitted reviews."""
+
+import argparse
+from datetime import date, datetime, timedelta, timezone
+from html import escape
+import json
+from pathlib import Path
+import subprocess
+
+
+ROOT = Path(__file__).resolve().parents[2]
+STATE = ROOT / ".github/data/streak-days.json"
+CARD = ROOT / "assets/streak.svg"
+UTC = timezone.utc
+
+
+def api(endpoint, query=None):
+    args = ["gh", "api", endpoint]
+    body = None
+    if query is not None:
+        args += ["--input", "-"]
+        body = json.dumps({"query": query})
+    result = subprocess.run(args, input=body, text=True, encoding="utf-8", capture_output=True)
+    if result.returncode:
+        # Never echo response bodies or credentials into workflow logs.
+        raise RuntimeError(f"GitHub API request failed (exit {result.returncode})")
+    response = json.loads(result.stdout)
+    if isinstance(response, dict) and response.get("errors"):
+        raise RuntimeError("GitHub GraphQL returned errors")
+    return response
+
+
+def day_of(timestamp):
+    return datetime.fromisoformat(timestamp.replace("Z", "+00:00")).astimezone(UTC).date()
+
+
+def contribution_days(collection):
+    """Exclude issues, repository creation, comments, stars and bot activity."""
+    days = set()
+    for repository in collection["commitContributionsByRepository"]:
+        for node in repository["contributions"]["nodes"]:
+            if node["commitCount"] > 0:
+                days.add(day_of(node["occurredAt"]))
+    for field in ("pullRequestContributions", "pullRequestReviewContributions"):
+        days.update(day_of(node["occurredAt"]) for node in collection[field]["nodes"])
+    return days
+
+
+def fetch_contributions(username, start, end):
+    connection = "nodes { occurredAt } pageInfo { hasNextPage }"
+    query = """query {
+      user(login: %s) {
+        contributionsCollection(from: %s, to: %s) {
+          commitContributionsByRepository(maxRepositories: 100) {
+            contributions(first: 100) {
+              nodes { occurredAt commitCount }
+              pageInfo { hasNextPage }
+            }
+          }
+          pullRequestContributions(first: 100) { %s }
+          pullRequestReviewContributions(first: 100) { %s }
+        }
+      }
+    }""" % (
+        json.dumps(username), json.dumps(start.isoformat()), json.dumps(end.isoformat()),
+        connection, connection,
+    )
+    user = api("graphql", query)["data"]["user"]
+    if user is None:
+        raise RuntimeError("GitHub user not found")
+    collection = user["contributionsCollection"]
+    repositories = collection["commitContributionsByRepository"]
+    connections = [repo["contributions"] for repo in repositories]
+    connections += [collection[field] for field in (
+        "pullRequestContributions", "pullRequestReviewContributions",
+    )]
+    # Split a busy interval rather than silently discarding its oldest activity.
+    if len(repositories) == 100 or any(item["pageInfo"]["hasNextPage"] for item in connections):
+        if end - start <= timedelta(seconds=1):
+            raise RuntimeError("Contribution interval exceeds GitHub API limits")
+        midpoint = start + (end - start) / 2
+        return fetch_contributions(username, start, midpoint) | fetch_contributions(username, midpoint, end)
+    return contribution_days(collection)
+
+
+def authored_days(commits, username):
+    return {
+        day_of(commit["commit"]["author"]["date"])
+        for commit in commits
+        if (commit.get("author") or {}).get("login", "").casefold() == username.casefold()
+    }
+
+
+def fetch_push_days(username):
+    """Include branch pushes and private activity when the token can access it."""
+    days = set()
+    seen = set()
+    for page in range(1, 4):  # GitHub's events feed exposes at most 300 recent events.
+        events = api(f"users/{username}/events?per_page=100&page={page}")
+        for event in events:
+            payload = event["payload"]
+            if (event["type"] == "PullRequestEvent" and payload.get("action") == "opened") or (
+                event["type"] == "PullRequestReviewEvent" and payload.get("action") == "created"
+            ):
+                days.add(day_of(event["created_at"]))
+            if event["type"] != "PushEvent":
+                continue
+            repo = event["repo"]["name"]
+            before, head = payload.get("before"), payload.get("head")
+            if not head or (repo, head) in seen:
+                continue
+            seen.add((repo, head))
+            if not before or set(before) == {"0"}:
+                # A new branch has no comparison base; only its head is verifiable.
+                days |= authored_days([api(f"repos/{repo}/commits/{head}")], username)
+                continue
+            compare_page = 1
+            while True:
+                comparison = api(f"repos/{repo}/compare/{before}...{head}?per_page=100&page={compare_page}")
+                commits = comparison["commits"]
+                days |= authored_days(commits, username)
+                if compare_page * 100 >= comparison["total_commits"]:
+                    break
+                compare_page += 1
+        if len(events) < 100:
+            break
+    return days
+
+
+def streaks(days, today):
+    days = sorted(day for day in set(days) if day <= today)
+    longest = (0, None, None)
+    length = 0
+    start = previous = None
+    for day in days:
+        if previous is not None and day == previous + timedelta(days=1):
+            length += 1
+        else:
+            length, start = 1, day
+        if length > longest[0]:
+            longest = (length, start, day)
+        previous = day
+    # An unfinished day does not break yesterday's streak.
+    current = (length, start, previous) if previous in (today, today - timedelta(days=1)) else (0, None, None)
+    return current, longest
+
+
+def date_range(start, end):
+    if start is None:
+        return "No activity yet"
+    label = lambda day: f"{day.day} {day:%b %Y}"
+    return label(start) if start == end else f"{label(start)} – {label(end)}"
+
+
+def render(days, today, username):
+    current, longest = streaks(days, today)
+    total = len({day for day in days if day <= today})
+    title = f"{username}: Current Streak {current[0]} days, Longest Streak {longest[0]} days"
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-labelledby="title desc">
+  <title id="title">{escape(title)}</title>
+  <desc id="desc">An active UTC day has at least one authored commit, opened pull request or submitted pull request review. Updated {today.isoformat()}. Today may still be completed.</desc>
+  <rect width="495" height="195" rx="5" fill="#1a1b27"/>
+  <g stroke="#414868"><path d="M165 28v142M330 28v142"/></g>
+  <g font-family="Segoe UI, Ubuntu, sans-serif" text-anchor="middle">
+    <g fill="#7aa2f7">
+      <text x="82.5" y="80" font-size="28" font-weight="700">{total}</text>
+      <text x="82.5" y="116" font-size="14">Active Days</text>
+      <text x="412.5" y="80" font-size="28" font-weight="700">{longest[0]}</text>
+      <text x="412.5" y="116" font-size="14">Longest Streak</text>
+    </g>
+    <circle cx="247.5" cy="71" r="40" fill="none" stroke="#bb9af7" stroke-width="5"/>
+    <path d="M247 17c5 8 13 13 10 21-2 6-8 9-13 6-7-4-8-10-3-17 0 5 3 7 5 6 4-2 2-10 1-16Z" fill="#ff9e64" stroke="#1a1b27" stroke-width="3"/>
+    <text x="247.5" y="80" fill="#bb9af7" font-size="28" font-weight="700">{current[0]}</text>
+    <text x="247.5" y="140" fill="#7aa2f7" font-size="14" font-weight="700">Current Streak</text>
+    <g fill="#c0caf5" font-size="10">
+      <text x="82.5" y="146">Commit · Review · PR</text>
+      <text x="247.5" y="166">{date_range(current[1], current[2])}</text>
+      <text x="412.5" y="146">{date_range(longest[1], longest[2])}</text>
+    </g>
+    <text x="82.5" y="166" fill="#565f89" font-size="10">Updated {today.isoformat()} UTC</text>
+  </g>
+</svg>
+'''
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--user", default="Orsofey")
+    args = parser.parse_args()
+    today = datetime.now(UTC).date()
+    profile = api(f"users/{args.user}")
+    created = day_of(profile["created_at"])
+    state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
+    if state and state.get("username", "").casefold() != args.user.casefold():
+        raise RuntimeError("Streak history belongs to a different user")
+    days = {date.fromisoformat(day) for day in state.get("days", [])}
+    # Rebuild the initial history, then refresh the last two years to include
+    # delayed GitHub indexing, preserving older and non-default-branch activity.
+    first_year = max(created.year, today.year - 1) if state else created.year
+    for year in range(first_year, today.year + 1):
+        start = datetime(year, 1, 1, tzinfo=UTC)
+        end = min(datetime(year, 12, 31, 23, 59, 59, tzinfo=UTC), datetime.now(UTC))
+        days |= fetch_contributions(args.user, start, end)
+    days |= fetch_push_days(args.user)
+    days = {day for day in days if created <= day <= today}
+    # Write only after every API request succeeds. No fabricated fallback data.
+    STATE.parent.mkdir(parents=True, exist_ok=True)
+    STATE.write_text(json.dumps({"username": args.user, "timezone": "UTC", "days": [day.isoformat() for day in sorted(days)]}, indent=2) + "\n", encoding="utf-8")
+    CARD.write_text(render(days, today, args.user), encoding="utf-8")
+    current, longest = streaks(days, today)
+    print(f"Generated streak: {current[0]} current, {longest[0]} longest, {len(days)} active days (UTC)")
+
+
+if __name__ == "__main__":
+    main()

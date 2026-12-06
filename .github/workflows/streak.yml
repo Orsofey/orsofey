@@ -1,0 +1,47 @@
+name: GitHub Streak
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/streak.yml
+      - .github/scripts/update_streak.py
+      - .github/scripts/test_update_streak.py
+
+permissions:
+  contents: write
+
+concurrency:
+  group: github-streak
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Test streak calculation
+        run: python -m unittest discover -s .github/scripts -p 'test_update_streak.py'
+      - name: Generate streak card
+        env:
+          GH_TOKEN: ${{ secrets.STREAK_TOKEN || github.token }}
+        run: python .github/scripts/update_streak.py --user "${{ github.repository_owner }}"
+      - name: Commit updated streak
+        run: |
+          git add assets/streak.svg .github/data/streak-days.json
+          if git diff --cached --quiet; then
+            echo "Streak is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: update GitHub streak"
+          git pull --rebase origin main
+          git push origin HEAD:main

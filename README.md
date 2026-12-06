@@ -65,7 +65,7 @@
 </p>
 
 <p align="center">
-  <img width="80%" src="https://streak-stats.demolab.com?user=Orsofey&theme=tokyonight&hide_border=true&background=1A1B27&ring=BB9AF7&fire=FF9E64&currStreakLabel=7AA2F7&date_format=j%20M%5B%20Y%5D" alt="GitHub streak"/>
+  <a href="./.github/STREAK.md"><img width="80%" src="./assets/streak.svg" alt="GitHub streak: at least one commit, code review or pull request per day"/></a>
 </p>
 
 <p align="center">

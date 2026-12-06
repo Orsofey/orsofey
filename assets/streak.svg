@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-labelledby="title desc">
+  <title id="title">Orsofey: Current Streak 1 days, Longest Streak 6 days</title>
+  <desc id="desc">An active UTC day has at least one authored commit, opened pull request or submitted pull request review. Updated 2026-12-06. Today may still be completed.</desc>
+  <rect width="495" height="195" rx="5" fill="#1a1b27"/>
+  <g stroke="#414868"><path d="M165 28v142M330 28v142"/></g>
+  <g font-family="Segoe UI, Ubuntu, sans-serif" text-anchor="middle">
+    <g fill="#7aa2f7">
+      <text x="82.5" y="80" font-size="28" font-weight="700">43</text>
+      <text x="82.5" y="116" font-size="14">Active Days</text>
+      <text x="412.5" y="80" font-size="28" font-weight="700">6</text>
+      <text x="412.5" y="116" font-size="14">Longest Streak</text>
+    </g>
+    <circle cx="247.5" cy="71" r="40" fill="none" stroke="#bb9af7" stroke-width="5"/>
+    <path d="M247 17c5 8 13 13 10 21-2 6-8 9-13 6-7-4-8-10-3-17 0 5 3 7 5 6 4-2 2-10 1-16Z" fill="#ff9e64" stroke="#1a1b27" stroke-width="3"/>
+    <text x="247.5" y="80" fill="#bb9af7" font-size="28" font-weight="700">1</text>
+    <text x="247.5" y="140" fill="#7aa2f7" font-size="14" font-weight="700">Current Streak</text>
+    <g fill="#c0caf5" font-size="10">
+      <text x="82.5" y="146">Commit · Review · PR</text>
+      <text x="247.5" y="166">5 Dec 2026</text>
+      <text x="412.5" y="146">28 Nov 2026 – 3 Dec 2026</text>
+    </g>
+    <text x="82.5" y="166" fill="#565f89" font-size="10">Updated 2026-12-06 UTC</text>
+  </g>
+</svg>
