@@ -1,24 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-labelledby="title desc">
   <title id="title">Orsofey: Current Streak 2 days, Longest Streak 6 days</title>
   <desc id="desc">An active UTC day has at least one authored commit, opened pull request or submitted pull request review. Updated 2026-12-06. Today may still be completed.</desc>
-  <rect width="495" height="195" rx="5" fill="#1a1b27"/>
-  <g stroke="#414868"><path d="M165 28v142M330 28v142"/></g>
+  <path d="M8 1h479v7h7v179h-7v7H8v-7H1V8h7Z" fill="#080D36" stroke="#3759BB" stroke-width="2" shape-rendering="crispEdges"/>
+  <g stroke="#3759BB"><path d="M165 28v142M330 28v142"/></g>
   <g font-family="Segoe UI, Ubuntu, sans-serif" text-anchor="middle">
-    <g fill="#7aa2f7">
+    <g fill="#53E8FF">
       <text x="82.5" y="80" font-size="28" font-weight="700">44</text>
       <text x="82.5" y="116" font-size="14">Active Days</text>
       <text x="412.5" y="80" font-size="28" font-weight="700">6</text>
       <text x="412.5" y="116" font-size="14">Longest Streak</text>
     </g>
-    <circle cx="247.5" cy="71" r="40" fill="none" stroke="#bb9af7" stroke-width="5"/>
-    <path d="M247 17c5 8 13 13 10 21-2 6-8 9-13 6-7-4-8-10-3-17 0 5 3 7 5 6 4-2 2-10 1-16Z" fill="#ff9e64" stroke="#1a1b27" stroke-width="3"/>
-    <text x="247.5" y="80" fill="#bb9af7" font-size="28" font-weight="700">2</text>
-    <text x="247.5" y="140" fill="#7aa2f7" font-size="14" font-weight="700">Current Streak</text>
-    <g fill="#c0caf5" font-size="10">
+    <path d="M231 32h33v7h8v8h8v10h6v28h-6v10h-8v8h-8v7h-33v-7h-8v-8h-8V85h-6V57h6V47h8v-8h8Z" fill="none" stroke="#BB95FF" stroke-width="4" shape-rendering="crispEdges"/>
+    <path d="M245 15h5v5h5v5h5v5h-5v5h-5v5h-5v-5h-5v-5h-5v-5h5v-5h5Z" fill="#FFE08A" stroke="#080D36" stroke-width="2" shape-rendering="crispEdges"/>
+    <text x="247.5" y="80" fill="#BB95FF" font-size="28" font-weight="700">2</text>
+    <text x="247.5" y="140" fill="#53E8FF" font-size="14" font-weight="700">Current Streak</text>
+    <g fill="#EDF7FF" font-size="10">
       <text x="82.5" y="146">Commit · Review · PR</text>
       <text x="247.5" y="166">5 Dec 2026 – 6 Dec 2026</text>
       <text x="412.5" y="146">28 Nov 2026 – 3 Dec 2026</text>
     </g>
-    <text x="82.5" y="166" fill="#565f89" font-size="10">Updated 2026-12-06 UTC</text>
+    <text x="82.5" y="166" fill="#AAB7EE" font-size="10">Updated 2026-12-06 UTC</text>
   </g>
 </svg>

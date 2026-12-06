@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="32" viewBox="0 0 900 32">
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .bulbs { animation: glow 2.4s steps(2, end) infinite alternate; }
+      .bulbs:nth-of-type(2) { animation-delay: -.8s; }
+      .bulbs:nth-of-type(3) { animation-delay: -1.6s; }
+    }
+    @keyframes glow { from { opacity: .7; } to { opacity: 1; } }
+  </style>
+  <defs>
+    <path id="wire" d="M0 5h24v4h24v4h24v4h36v-4h24V9h24V5h24"/>
+    <path id="bulb" d="M3 0h4v3h3v7H7v3H3v-3H0V3h3Z"/>
+    <path id="spark" d="M3 0h3v3h3v3H6v3H3V6H0V3h3Z"/>
+  </defs>
+  <g shape-rendering="crispEdges">
+    <path d="M5 0h890v5h5v22h-5v5H5v-5H0V5h5Z" fill="#080D36"/>
+    <g fill="none" stroke="#3759BB" stroke-width="2">
+      <use href="#wire"/><use href="#wire" x="180"/><use href="#wire" x="360"/>
+      <use href="#wire" x="540"/><use href="#wire" x="720"/>
+    </g>
+    <g class="bulbs" fill="#53E8FF">
+      <use href="#bulb" x="38" y="9"/><use href="#bulb" x="218" y="9"/>
+      <use href="#bulb" x="398" y="9"/><use href="#bulb" x="578" y="9"/>
+      <use href="#bulb" x="758" y="9"/>
+    </g>
+    <g class="bulbs" fill="#FF4165">
+      <use href="#bulb" x="85" y="17"/><use href="#bulb" x="265" y="17"/>
+      <use href="#bulb" x="445" y="17"/><use href="#bulb" x="625" y="17"/>
+      <use href="#bulb" x="805" y="17"/>
+    </g>
+    <g class="bulbs" fill="#BB95FF">
+      <use href="#bulb" x="132" y="9"/><use href="#bulb" x="312" y="9"/>
+      <use href="#bulb" x="492" y="9"/><use href="#bulb" x="672" y="9"/>
+      <use href="#bulb" x="852" y="9"/>
+    </g>
+    <g fill="#FFE08A">
+      <use href="#spark" x="10" y="16"/><use href="#spark" x="190" y="16"/>
+      <use href="#spark" x="370" y="16"/><use href="#spark" x="550" y="16"/>
+      <use href="#spark" x="730" y="16"/>
+    </g>
+  </g>
+</svg>
