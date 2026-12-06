@@ -1,7 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="495" height="195" viewBox="0 0 495 195" role="img" aria-labelledby="title desc">
   <title id="title">Orsofey: Current Streak 2 days, Longest Streak 6 days</title>
   <desc id="desc">An active UTC day has at least one authored commit, opened pull request or submitted pull request review. Updated 2026-12-06. Today may still be completed.</desc>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      .streak-star { animation: sparkle 3s steps(3, end) infinite alternate; }
+      .streak-snow { animation: sparkle 3s -1.5s steps(3, end) infinite alternate; }
+    }
+    @keyframes sparkle { 0%, 20% { opacity: .55; } 80%, 100% { opacity: 1; } }
+  </style>
   <path d="M8 1h479v7h7v179h-7v7H8v-7H1V8h7Z" fill="#080D36" stroke="#3759BB" stroke-width="2" shape-rendering="crispEdges"/>
+
+  <g class="streak-snow" fill="#53E8FF" shape-rendering="crispEdges">
+    <path d="M22 22h3v3h3v3h-3v3h-3v-3h-3v-3h3Zm450 0h3v3h3v3h-3v3h-3v-3h-3v-3h3Z"/>
+    <path d="M33 36h3v3h-3Zm428 0h3v3h-3ZM20 165h3v3h-3Zm453 0h3v3h-3Z" opacity=".55"/>
+  </g>
   <g stroke="#3759BB"><path d="M165 28v142M330 28v142"/></g>
   <g font-family="Segoe UI, Ubuntu, sans-serif" text-anchor="middle">
     <g fill="#53E8FF">
@@ -11,7 +23,7 @@
       <text x="412.5" y="116" font-size="14">Longest Streak</text>
     </g>
     <path d="M231 32h33v7h8v8h8v10h6v28h-6v10h-8v8h-8v7h-33v-7h-8v-8h-8V85h-6V57h6V47h8v-8h8Z" fill="none" stroke="#BB95FF" stroke-width="4" shape-rendering="crispEdges"/>
-    <path d="M245 15h5v5h5v5h5v5h-5v5h-5v5h-5v-5h-5v-5h-5v-5h5v-5h5Z" fill="#FFE08A" stroke="#080D36" stroke-width="2" shape-rendering="crispEdges"/>
+    <path class="streak-star" d="M245 15h5v5h5v5h5v5h-5v5h-5v5h-5v-5h-5v-5h-5v-5h5v-5h5Z" fill="#FFE08A" stroke="#080D36" stroke-width="2" shape-rendering="crispEdges"/>
     <text x="247.5" y="80" fill="#BB95FF" font-size="28" font-weight="700">2</text>
     <text x="247.5" y="140" fill="#53E8FF" font-size="14" font-weight="700">Current Streak</text>
     <g fill="#EDF7FF" font-size="10">

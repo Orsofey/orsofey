@@ -1,5 +1,5 @@
 <a href="https://t.me/orsofey">
-  <img width="100%" src="./assets/new-year-banner.webp" alt="Orsofey · Happy New Year"/>
+  <img width="100%" src="./assets/new-year-village.gif" alt="Orsofey · Happy New Year — an animated pixel-art winter village"/>
 </a>
 
 <p align="center"><strong>С Новым годом!</strong></p>

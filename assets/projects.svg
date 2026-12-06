@@ -18,6 +18,13 @@
     </linearGradient>
     <style>
       text { font-family: 'Segoe UI', Ubuntu, 'Helvetica Neue', Arial, sans-serif; }
+      @media (prefers-reduced-motion: no-preference) {
+        .project-snow { animation: sparkle 4s steps(3, end) infinite alternate; }
+        .project:nth-of-type(2) .project-snow { animation-delay: -1.3s; }
+        .project:nth-of-type(3) .project-snow { animation-delay: -2.7s; }
+        .project-light { animation: sparkle 4s -2s steps(3, end) infinite alternate; }
+      }
+      @keyframes sparkle { 0%, 15% { opacity: .48; } 80%, 100% { opacity: 1; } }
       .title { font-family: Consolas, monospace; font-size: 22px; font-weight: 700; fill: #EDF7FF; }
       .en { font-size: 13.5px; fill: #D3DEFB; }
       .ru { font-size: 13px; fill: #ACB8F3; }
@@ -27,11 +34,11 @@
   </defs>
 
   <!-- ============ CARD 1: AI AGENT ============ -->
-  <g transform="translate(6 6)">
+  <g class="project" transform="translate(6 6)">
     <use href="#card" fill="#080D36"/>
     <use href="#card" fill="url(#glow)"/>
-    <use href="#snowflake" x="254" y="16" fill="#A9F6FF" shape-rendering="crispEdges"/>
-    <rect x="273" y="36" width="3" height="3" fill="#BB95FF"/>
+    <use class="project-snow" href="#snowflake" x="254" y="16" fill="#A9F6FF" shape-rendering="crispEdges"/>
+    <rect class="project-light" x="273" y="36" width="3" height="3" fill="#BB95FF"/>
     <use href="#card" stroke="url(#border)" stroke-width="2.5" shape-rendering="crispEdges"/>
     <!-- mic icon -->
     <g transform="translate(24 26)">
@@ -62,11 +69,11 @@
   </g>
 
   <!-- ============ CARD 2: TRACKER ============ -->
-  <g transform="translate(308 6)">
+  <g class="project" transform="translate(308 6)">
     <use href="#card" fill="#080D36"/>
     <use href="#card" fill="url(#glow)"/>
-    <use href="#snowflake" x="254" y="16" fill="#A9F6FF" shape-rendering="crispEdges"/>
-    <rect x="273" y="36" width="3" height="3" fill="#BB95FF"/>
+    <use class="project-snow" href="#snowflake" x="254" y="16" fill="#A9F6FF" shape-rendering="crispEdges"/>
+    <rect class="project-light" x="273" y="36" width="3" height="3" fill="#BB95FF"/>
     <use href="#card" stroke="url(#border)" stroke-width="2.5" shape-rendering="crispEdges"/>
     <g transform="translate(24 26)">
       <rect width="48" height="48" rx="3" fill="#12205C"/>
@@ -94,11 +101,11 @@
   </g>
 
   <!-- ============ CARD 3: FUNNEL ============ -->
-  <g transform="translate(610 6)">
+  <g class="project" transform="translate(610 6)">
     <use href="#card" fill="#080D36"/>
     <use href="#card" fill="url(#glow)"/>
-    <use href="#snowflake" x="254" y="16" fill="#A9F6FF" shape-rendering="crispEdges"/>
-    <rect x="273" y="36" width="3" height="3" fill="#BB95FF"/>
+    <use class="project-snow" href="#snowflake" x="254" y="16" fill="#A9F6FF" shape-rendering="crispEdges"/>
+    <rect class="project-light" x="273" y="36" width="3" height="3" fill="#BB95FF"/>
     <use href="#card" stroke="url(#border)" stroke-width="2.5" shape-rendering="crispEdges"/>
     <g transform="translate(24 26)">
       <rect width="48" height="48" rx="3" fill="#12205C"/>
