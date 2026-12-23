@@ -82,9 +82,9 @@
 
 <!-- BEGIN YOUTUBE-CARDS -->
 <p align="center">
+<a href="https://www.youtube.com/shorts/HoFJ1yVTwW0"><img src="https://ytcards.demolab.com/?id=HoFJ1yVTwW0&amp;title=%D0%9A%D0%B0%D0%BA+%D0%BD%D0%B0%D1%81%D1%82%D1%80%D0%BE%D0%B8%D1%82%D1%8C+Claude+%D0%B2+Antigravity%3F&amp;lang=en&amp;background_color=%23080D36&amp;title_color=%23EDF7FF&amp;stats_color=%2353E8FF&amp;max_title_lines=2&amp;width=320&amp;border_radius=5" width="320" alt="Как настроить Claude в Antigravity?" title="Как настроить Claude в Antigravity?"/></a>
 <a href="https://www.youtube.com/shorts/SjFSoD-baTc"><img src="https://ytcards.demolab.com/?id=SjFSoD-baTc&amp;title=%D0%9A%D0%B0%D0%BA+%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D1%82%D1%8C+ChatGPT+%D0%BD%D0%B5+%D1%82%D1%83%D0%BF%D1%8B%D0%BC%3F&amp;lang=en&amp;background_color=%23080D36&amp;title_color=%23EDF7FF&amp;stats_color=%2353E8FF&amp;max_title_lines=2&amp;width=320&amp;border_radius=5" width="320" alt="Как сделать ChatGPT не тупым?" title="Как сделать ChatGPT не тупым?"/></a>
 <a href="https://www.youtube.com/shorts/yFhuQwKufwk"><img src="https://ytcards.demolab.com/?id=yFhuQwKufwk&amp;title=%D0%9F%D0%BE%D1%87%D0%B5%D0%BC%D1%83+%D1%82%D0%B5%D0%B1%D1%8F+%D0%B1%D0%BB%D0%BE%D0%BA%D0%B8%D1%80%D1%83%D0%B5%D1%82+%D0%BD%D0%B5+Claude+Code&amp;lang=en&amp;background_color=%23080D36&amp;title_color=%23EDF7FF&amp;stats_color=%2353E8FF&amp;max_title_lines=2&amp;width=320&amp;border_radius=5" width="320" alt="Почему тебя блокирует не Claude Code" title="Почему тебя блокирует не Claude Code"/></a>
-<a href="https://www.youtube.com/shorts/V4Cel-d_xU4"><img src="https://ytcards.demolab.com/?id=V4Cel-d_xU4&amp;title=%D0%9F%D0%BE%D1%87%D0%B5%D0%BC%D1%83+%D1%83%D0%BF%D0%B0%D0%BB+Bitcoin+%D0%B8+%D0%BF%D1%80%D0%B8+%D1%87%D1%91%D0%BC+%D1%82%D1%83%D1%82+%D0%98%D0%98%3F&amp;lang=en&amp;background_color=%23080D36&amp;title_color=%23EDF7FF&amp;stats_color=%2353E8FF&amp;max_title_lines=2&amp;width=320&amp;border_radius=5" width="320" alt="Почему упал Bitcoin и при чём тут ИИ?" title="Почему упал Bitcoin и при чём тут ИИ?"/></a>
 </p>
 <!-- END YOUTUBE-CARDS -->
 
