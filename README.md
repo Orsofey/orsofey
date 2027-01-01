@@ -82,9 +82,9 @@
 
 <!-- BEGIN YOUTUBE-CARDS -->
 <p align="center">
+<a href="https://www.youtube.com/shorts/A9wzVSTRFOw"><img src="https://ytcards.demolab.com/?id=A9wzVSTRFOw&amp;title=%D0%9A%D0%B0%D0%BA+%D0%BF%D0%BE%D0%B4%D0%BA%D0%BB%D1%8E%D1%87%D0%B8%D1%82%D1%8C+ChatGPT+%D0%BA+Antigravity%3F&amp;lang=en&amp;background_color=%23080D36&amp;title_color=%23EDF7FF&amp;stats_color=%2353E8FF&amp;max_title_lines=2&amp;width=320&amp;border_radius=5" width="320" alt="Как подключить ChatGPT к Antigravity?" title="Как подключить ChatGPT к Antigravity?"/></a>
 <a href="https://www.youtube.com/shorts/fp3R359qFyg"><img src="https://ytcards.demolab.com/?id=fp3R359qFyg&amp;title=%D0%9A%D0%B0%D0%BA+%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D1%8C+%D0%BF%D1%80%D0%BE%D0%BC%D0%BF%D1%82%D1%8B+%D0%B2+2027%3F&amp;lang=en&amp;background_color=%23080D36&amp;title_color=%23EDF7FF&amp;stats_color=%2353E8FF&amp;max_title_lines=2&amp;width=320&amp;border_radius=5" width="320" alt="Как писать промпты в 2027?" title="Как писать промпты в 2027?"/></a>
 <a href="https://www.youtube.com/shorts/QPxtuWQ0dsY"><img src="https://ytcards.demolab.com/?id=QPxtuWQ0dsY&amp;title=%D0%A7%D1%82%D0%BE+%D1%81%D0%B4%D0%B5%D0%BB%D0%B0%D0%BB%D0%B0+%D1%8D%D0%BA%D1%81%D0%BF%D0%B5%D1%80%D0%B5%D0%BC%D0%B5%D0%BD%D1%82%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F+%D0%BC%D0%BE%D0%B4%D0%B5%D0%BB%D1%8C+EIM-1%3F&amp;lang=en&amp;background_color=%23080D36&amp;title_color=%23EDF7FF&amp;stats_color=%2353E8FF&amp;max_title_lines=2&amp;width=320&amp;border_radius=5" width="320" alt="Что сделала эксперементальная модель EIM-1?" title="Что сделала эксперементальная модель EIM-1?"/></a>
-<a href="https://www.youtube.com/shorts/KLjved_yy0A"><img src="https://ytcards.demolab.com/?id=KLjved_yy0A&amp;title=%D0%A1%D0%B5%D0%BA%D1%80%D0%B5%D1%82%D0%BD%D1%8B%D0%B9+DeeoSeek+API%2C+%D1%87%D1%82%D0%BE+%D1%8D%D1%82%D0%BE%3F&amp;lang=en&amp;background_color=%23080D36&amp;title_color=%23EDF7FF&amp;stats_color=%2353E8FF&amp;max_title_lines=2&amp;width=320&amp;border_radius=5" width="320" alt="Секретный DeeoSeek API, что это?" title="Секретный DeeoSeek API, что это?"/></a>
 </p>
 <!-- END YOUTUBE-CARDS -->
 
